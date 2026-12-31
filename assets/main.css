@@ -17,3 +17,9 @@ article .info{flex:1;display:flex;flex-direction:column}
 .links{gap:8px;flex-wrap:wrap}
 .links .windows{font-size:12px;white-space:nowrap}
 @media(max-width:770px){.links .windows{font-size:11px;padding:7px 9px}.info .needs{font-size:13px}}
+
+.links.builds{justify-content:flex-start;gap:6px}
+.builds .repo{margin-right:auto}
+.links.builds .demo{font-size:12px;letter-spacing:0;padding:7px 10px;white-space:nowrap}
+@media(max-width:1160px){.links.builds .demo{padding:7px 8px;font-size:11px}.links.builds{gap:4px}}
+@media(max-width:360px){.links.builds .demo{padding-inline:6px}.links.builds .repo{font-size:11px}}
