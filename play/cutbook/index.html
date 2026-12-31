@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c0d0f">
+  <meta name="description" content="用 Cutbook 查剪辑风格、套用分段模板，按场景和情绪找配乐关键词。">
+  <title>Cutbook · 剪辑风格词典</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="sounds.js"></script>
+  <script defer src="beds.js"></script>
+  <script defer src="levels.js"></script>
+  <script defer src="arrangements.js"></script>
+  <script defer src="kits.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="mixer.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="packs.js"></script>
+  <script defer src="project.js"></script>
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header><div class="wrap top">
+    <button class="brand" data-page="all" aria-label="Cutbook 首页"><img src="assets/mark.svg" alt="">Cutbook</button>
+    <nav aria-label="主导航">
+      <button data-page="all" aria-current="page"><i data-i="book"></i>风格词典</button>
+      <button data-page="music"><i data-i="wave"></i>音乐音效</button>
+      <button data-page="kits"><i data-i="layers"></i>组合音效</button>
+      <button data-page="learn"><i data-i="skill"></i>技法库</button>
+      <button data-page="saved"><i data-i="mark"></i>我的收藏</button>
+    </nav>
+    <div class="top-actions">
+      <button class="addEntry" data-action="add" title="新增词条" aria-label="新增词条"><i data-i="pen"></i></button>
+      <button class="primary new" data-begin><i data-i="plus"></i>新建项目</button>
+      <button class="avatar" data-action="manage" title="我的词典与数据备份" aria-label="我的词典与数据备份"><img src="assets/hero.webp" alt=""></button>
+    </div>
+  </div></header>
+  <main>
+    <section class="banner">
+      <div class="wrap intro">
+        <div class="eyebrow" id="eyebrow">EDITING DICTIONARY</div>
+        <h1><span id="heading">剪辑风格词典</span><span class="period" aria-hidden="true"></span></h1>
+        <div class="searchbox" role="search">
+          <i data-i="search"></i>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="搜索词典" placeholder="搜索剪辑风格、手法、配乐关键词…">
+          <kbd aria-hidden="true">⌘ K</kbd>
+          <button data-action="clear" hidden aria-label="清空搜索"><i data-i="x"></i></button>
+        </div>
+        <div class="searches" id="quick"></div>
+      </div>
+      <div class="ruler" aria-hidden="true"><div class="needle"><span>00:00:12:00</span></div></div>
+    </section>
+    <div class="wrap content">
+      <div class="toolbar">
+        <div class="cats" role="group" aria-label="视频类型"></div>
+        <div class="controls">
+          <button id="filter" data-action="filter" aria-expanded="false" aria-controls="filters"><i data-i="filter"></i>筛选<span id="nfilter"></span></button>
+          <div id="layouts" role="group" aria-label="排列方式">
+            <button data-layout="grid" aria-pressed="true" title="网格视图" aria-label="网格视图"><i data-i="grid"></i></button>
+            <button data-layout="list" aria-pressed="false" title="列表视图" aria-label="列表视图"><i data-i="list"></i></button>
+          </div>
+        </div>
+      </div>
+      <section id="filters" aria-label="筛选条件" hidden></section>
+      <div id="summary" role="status" aria-live="polite" hidden></div>
+      <div id="results"></div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <button data-action="license"><i data-i="wave"></i>音乐与音效授权</button>
+    <button data-action="manage"><i data-i="database"></i>本地数据与备份</button>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <input type="file" accept="application/json,.json" id="restore" hidden>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
