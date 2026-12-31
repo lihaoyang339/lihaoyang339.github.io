@@ -1,10 +1,13 @@
 const $=id=>document.getElementById(id)
 const articles=[...document.querySelectorAll('article')], buttons=[...document.querySelectorAll('[data-filter]')]
-const shots=[['枫叶铁桥','Maple Bridge'],['天文台','Observatory'],['白桦林','Birch Grove'],['灯笼夜','Lantern Night']]
+const shots=[['天文台','Observatory',1],['枫叶铁桥','Maple Bridge',0],['白桦林','Birch Grove',2],['灯笼夜','Lantern Night',3]]
+const steps=[...document.querySelectorAll('[data-shot]')]
 let choice='all',shot=0, lang='zh'
 function scenery(step){
  shot=(shot+step+shots.length)%shots.length
- $('art').src='assets/hero'+shot+'.webp'
+ const next='assets/hero'+shots[shot][2]+'.webp'
+ if ($('art').getAttribute('src')!==next) $('art').src=next
+ steps.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===shot)))
  $('place').textContent=shots[shot][+(lang==='en')]
 }
 function language(next){
@@ -31,6 +34,10 @@ $('platform').onchange=$('downloads').onchange=update
 $('lang').onclick=()=>{language(lang==='zh'?'en':'zh');try{localStorage.setItem('jack-lang',lang)}catch{}}
 $('forward').onclick=()=>scenery(1)
 $('back').onclick=()=>scenery(-1)
+steps.forEach((el,i)=>el.onclick=()=>scenery(i-shot))
+const legend=document.querySelector('.legend')
+document.addEventListener('click',e=>{ if(!legend.contains(e.target)) legend.open=false })
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&legend.open){legend.open=false;legend.querySelector('summary').focus()} })
 let preferred
 try{preferred=localStorage.getItem('jack-lang')}catch{}
 language(preferred==='en'||(!preferred&&!navigator.language.startsWith('zh'))?'en':'zh')

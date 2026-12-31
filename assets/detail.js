@@ -3,12 +3,44 @@ const gallery = $('gallery')
 const thumbs = [...document.querySelectorAll('.thumb')]
 const captions = [...$('captions').children]
 const root = document.documentElement
+const zoom = document.createElement('button')
+zoom.type = 'button'
+zoom.id = 'zoom'
+zoom.className = 'viewer-button'
+zoom.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5M7 10h6"/><path id="plus" d="M10 7v6"/></svg>'
+$('shot-count').after(zoom)
 const pad = n => String(n).padStart(2,'0')
 let position = 0, preferred
 try { preferred = localStorage.getItem('jack-lang') } catch {}
 let lang = preferred === 'en' || (!preferred && !navigator.language.startsWith('zh')) ? 'en' : 'zh'
 
+function magnify(active) {
+ const surface = $('shot-link')
+ const img = $('shot-image')
+ surface.classList.toggle('zoom', active)
+ zoom.setAttribute('aria-pressed', String(active))
+ zoom.setAttribute('aria-label', lang === 'zh' ? '放大截图' : 'Zoom screenshot')
+ zoom.title = active ? (lang === 'zh' ? '完整画面' : 'Fit image') : zoom.getAttribute('aria-label')
+ $('plus').style.display = active ? 'none' : ''
+ if (active) {
+  const ratio = img.naturalWidth / img.naturalHeight || 1
+  const width = Math.max(surface.clientWidth * 1.8, Math.min(2100, ratio * 270))
+  surface.style.setProperty('--zoom-width',width+'px')
+  surface.scrollLeft = (surface.scrollWidth - surface.clientWidth) / 2
+ } else {
+  surface.scrollLeft = surface.scrollTop = 0
+ }
+}
+zoom.onclick = () => magnify(zoom.getAttribute('aria-pressed') !== 'true')
+gallery.addEventListener('close', () => magnify(false))
+function fitWideImage() {
+ const img = $('shot-image')
+ if (gallery.open && img.naturalWidth > img.naturalHeight * 3 && window.innerWidth < 680) magnify(true)
+}
+$('shot-image').addEventListener('load', fitWideImage)
+
 function show(index) {
+ magnify(false)
  position = (index + thumbs.length) % thumbs.length
  thumbs.forEach((thumb,i) => {
   if (i === position) thumb.setAttribute('aria-current','true')
@@ -54,6 +86,7 @@ $('stage').onclick = e => {
  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
  e.preventDefault()
  gallery.showModal()
+ fitWideImage()
 }
 document.addEventListener('keydown',event => {
  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
@@ -70,7 +103,7 @@ gallery.addEventListener('click', event => {
 for (const surface of [gallery,$('stage')]) {
  let finger
  surface.addEventListener('touchstart',e => {
-  finger = e.touches.length === 1 ? e.touches[0] : null
+  finger = e.touches.length === 1 && !e.target.closest('#shot-link.zoom') ? e.touches[0] : null
  },{passive:true})
  surface.addEventListener('touchend',e => {
   if (!finger) return
@@ -84,3 +117,11 @@ for (const surface of [gallery,$('stage')]) {
  },{passive:false})
 }
 language()
+
+const guide = $('rating-guide')
+function openGuide() {
+ if (location.hash === '#rating-guide') guide.open = true
+}
+window.addEventListener('hashchange', openGuide)
+document.querySelector('.project-line a').addEventListener('click', () => { guide.open = true })
+openGuide()

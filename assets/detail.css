@@ -72,3 +72,40 @@ footer.wrap{margin-top:14px}
 @media(max-width:390px){.summary{font-size:16px}.get{gap:5px}.get a{font-size:12px;padding:8px 10px}.switch{gap:8px}.thumbs{gap:6px}.directory{font-size:13px}}
 .stage.portrait{aspect-ratio:1.24}
 @media(max-width:610px){.stage.portrait{aspect-ratio:1/1.06}}
+body{min-height:100vh;background:radial-gradient(ellipse at 74% -25%,color-mix(in srgb,var(--stage) 15%,transparent),transparent 60%)}
+.project-line{gap:10px;flex-wrap:wrap;margin:4px 0 24px}
+.intro-app .kicker{margin:0;font-size:13px}
+.project-line .rating{font-size:13px}
+.project-line .rating small{font:inherit;color:var(--dim)}
+.intro-app h1{color:var(--fg)}
+.summary,.tip,#captions{color:#c8cad3}
+.get a,.switch button{border-color:#ffffff35}
+.get a:first-child,.get a:hover{color:#141519;background:#fff8e8;border-color:transparent}
+.get a:first-child:hover{background:var(--accent)}
+.thumb[aria-current]{outline-color:var(--accent)}
+.thumb:focus-visible,.stage:focus-visible{outline-color:white}
+#counter,.tip{color:var(--dim)}
+.switch button:hover{background:#30323b}
+.stage{box-shadow:0 8px 33px #0002}
+.stage.notes{aspect-ratio:1.374}
+.explain{font-size:14px;line-height:1.65;color:var(--dim);padding:15px 0}
+.explain p{max-width:670px;margin:10px 0}
+.project header{border-color:var(--line)}
+@media(max-width:800px){.project-line{margin:0 0 17px}.intro-app .kicker,.project-line .rating{font-size:12px}.requirements p{font-size:15px}}
+@media(max-width:570px){.stage.notes{aspect-ratio:1.374}.thumbs:has(:nth-child(6)){gap:6px}.stage.notes:has(img[src$="-line.png"]){background:#211f20}}
+#zoom{font:500 18px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;display:grid;place-items:center;padding:0;min-width:39px;height:39px;margin-left:auto}
+.viewer-head form{margin-left:0}
+.viewer-head h2{margin:0}
+#shot-link{overflow:auto;overscroll-behavior:contain}
+#shot-link.zoom{display:block;touch-action:pan-x pan-y pinch-zoom;max-height:59dvh;cursor:zoom-in}
+#shot-link.zoom img{width:var(--zoom-width);max-height:none;max-width:none;height:auto}
+#shot-count{flex:none;font-variant-numeric:tabular-nums}
+#gallery .viewer-head{background:#17181e}
+.stage.notes:has(img[src$="-line.png"]){aspect-ratio:2.65}
+@media(max-width:650px){
+ #shot-link.zoom{max-height:44dvh}
+ .viewer-head .viewer-button{min-width:60px;height:39px;padding-inline:8px}
+ #zoom{min-width:36px}
+ #shot-count{font-size:12px}
+ #gallery .viewer-head h2{font-size:15px}
+}
