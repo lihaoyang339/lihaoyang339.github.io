@@ -8,3 +8,12 @@
 h1{word-spacing:.03em}h1 span{margin-left:.015em}
 @media(min-width:372px) and (max-width:600px){[data-ui=zh] .filters{gap:5px}[data-ui=zh] .filters button{font-size:12.5px;padding-inline:9px}}
 @media(max-width:600px){.tools{margin-bottom:15px}.avail{padding:7px 0}#apps .title{flex-wrap:wrap}}
+
+article .jump{display:flex;flex-direction:column}
+article .info{flex:1;display:flex;flex-direction:column}
+.info p{margin-bottom:15px}
+.info .needs{margin-top:auto;color:#48574b;font-size:13px;line-height:1.55;text-wrap:pretty;display:flex;align-items:flex-start;gap:8px}
+.needs:before{content:"";flex:0 0 6px;height:6px;background:#64826c;border-radius:50%;margin-top:7px}
+.links{gap:8px;flex-wrap:wrap}
+.links .windows{font-size:12px;white-space:nowrap}
+@media(max-width:770px){.links .windows{font-size:11px;padding:7px 9px}.info .needs{font-size:13px}}
