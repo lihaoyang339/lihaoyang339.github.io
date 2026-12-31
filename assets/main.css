@@ -6,7 +6,7 @@ button,select{color:inherit;background:none;padding:0;font:inherit;border:none}
 button,select,summary{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 img,svg{display:block}
-[hidden],[data-ui=zh] span[lang=en],[data-ui=en] span[lang=zh]{display:none!important}
+[hidden],[data-ui=zh] :is(span,a)[lang=en],[data-ui=en] :is(span,a)[lang=zh]{display:none!important}
 .sr,.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .skip:focus{width:auto;height:auto;clip-path:none;z-index:30;background:var(--bg);padding:15px}
 .wrap{width:min(89.6%,1392px);margin-inline:auto}
