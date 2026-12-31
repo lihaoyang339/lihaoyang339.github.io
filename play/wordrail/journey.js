@@ -25,10 +25,10 @@ const valid=i=>Number.isInteger(i)&&i>=0&&i<words.length;
 const ids=list=>new Set(Array.isArray(list)?list.filter(valid):[]);
 let pos=valid(prior.pos)?prior.pos:0,known=ids(prior.known),redo=ids(prior.redo);
 let quiz=prior.quiz!==false,streak=0,best=Number(prior.best)||0,fives=Number(prior.fives)||0;
-let session=null,idx=0,answered=false,moveTimer,awardTimer,noticeTimer;
+let session=null,returnTo=pos,idx=0,pending=false,answered=false,moveTimer,awardTimer,noticeTimer;
 const prefs=Object.assign({music:26,last:26,ambient:0,sfx:true,haptic:true},read('wr.audio.v1'));
 const canBuzz=!!(window.RailSave?.hit||navigator.vibrate);
-function save(){write('wr.public',{pos,known:[...known],redo:[...redo],quiz,best,fives})}
+function save(){write('wr.public',{pos:session?returnTo:pos,known:[...known],redo:[...redo],quiz,best,fives})}
 function notice(text){
   clearTimeout(noticeTimer);$('notice').textContent=text;$('notice').hidden=false;
   noticeTimer=setTimeout(()=>$('notice').hidden=true,2600);
@@ -239,6 +239,7 @@ for(const key of ['music','ambient','sfx','haptic'])$(key).oninput=()=>{
   audio.unlock();audio.apply();
 };
 window.wordRailBack=()=>{
+  if($('map').open){$('map').close();return true}
   if($('drawer').open){closeMix();return true}
   if(session){$('review').click();return true}
   return false;
@@ -268,6 +269,7 @@ function mark(right){
     best=Math.max(best,streak);
     audio.note(pack(),level);
     if(level===5){
+      $('notice').hidden=true;
       ++fives;
       $('award').textContent='♫　'+streak+' 连对　·　五连奖励 +1';
       $('award').hidden=false;
@@ -300,24 +302,28 @@ function buildChoices(){
       }
       mark(right);
       $('hint').className=right?'good':'miss';
-      $('hint').textContent=right?'✓  答对了 · '+current:'已加入复习 · 正确答案是「'+current+'」';
+      $('hint').textContent=right?'✓  答对了 · '+current:'已加入复习 · '+current;
       $('next').textContent='下一个 →';
-      if(right)moveTimer=setTimeout(()=>move(1),streak%5===0?1550:740);
+      if(right)moveTimer=setTimeout(advance,streak%5===0?1550:740);
     };
     $('options').append(button);
   }
 }
 function draw(){
-  clearTimeout(moveTimer);answered=false;
+  clearTimeout(moveTimer);answered=false;pending=false;
   const n=station();
   $('stations').value=n;
+  $('stopName').textContent=String(n+1).padStart(2,'0')+'　'+names[n];
+  $('route').setAttribute('aria-label','切换车站，当前为'+names[n]);
   document.documentElement.style.setProperty('--scene','url("scene'+pack()+'-'+n%9+'.webp")');
   $('count').textContent=session?'复习  '+(idx+1)+' / '+session.length:'车站 '+String(n+1).padStart(2,'0')+'  ·  '+(pos-start(n)+1)+' / '+(start(n+1)-start(n));
   $('term').textContent=words[pos][0];
+  $('term').classList.toggle('long',words[pos][0].length>12);
+  $('card').classList.toggle('reveal',!quiz);
   $('hint').className='';$('hint').textContent=quiz?'选出正确的中文释义':'先想一想，再翻开词卡';
   $('mode').textContent=quiz?'切到词卡':'切到测验';
   $('options').hidden=!quiz;$('flash').hidden=quiz;
-  $('meaning').textContent='';$('show').hidden=false;$('again').hidden=$('ok').hidden=true;
+  $('meaning').textContent=!quiz&&matchMedia('(pointer:coarse)').matches?'轻点翻卡，左右滑动切词':'';$('show').hidden=false;$('again').hidden=$('ok').hidden=true;
   $('next').textContent='跳过 →';
   if(quiz)buildChoices();
   lights();save();audio.update();
@@ -327,7 +333,11 @@ function move(d){
   if(session){
     if(!redo.has(pos)){
       session.splice(idx,1);
-      if(!session.length){session=null;notice('这轮复习完成了')}
+      if(!session.length){
+        session=null;
+        pos=returnTo===pos?(pos+1)%words.length:returnTo;
+        draw();notice('复习完成，已回到词表');return;
+      }
       else idx=(idx+(d<0?-1:0)+session.length)%session.length;
     }else idx=(idx+d+session.length)%session.length;
   }
@@ -335,6 +345,7 @@ function move(d){
   draw();
 }
 $('show').onclick=()=>{
+  $('card').classList.remove('reveal');$('hint').textContent='还记得这个意思吗？';
   audio.tap(0);$('meaning').textContent=words[pos][1];$('show').hidden=true;
   $('again').hidden=$('ok').hidden=false;
 };
@@ -345,15 +356,86 @@ $('next').onclick=()=>move(1);
 $('review').onclick=()=>{
   if(!session&&!redo.size){notice('答错或点「再练一次」的词会出现在这里');return}
   reset();
-  if(session)session=null;
-  else{session=[...redo];idx=0;pos=session[0]}
+  if(session){session=null;pos=returnTo}
+  else{returnTo=pos;session=[...redo];idx=0;pos=session[0]}
   draw();
 };
 $('mode').onclick=()=>{reset();quiz=!quiz;draw()};
 names.forEach((name,n)=>$('stations').add(new Option(String(n+1).padStart(2,'0')+'　'+name,n)));
-$('stations').onchange=e=>{reset();session=null;pos=start(+e.target.value);draw()};
+function changeStation(n){
+  reset();session=null;pos=start(n);draw();
+}
+$('stations').onchange=e=>changeStation(+e.target.value);
+
+function showLine(line){
+  Array.from($('routes').children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===line)));
+  $('stops').replaceChildren();
+  for(let n=line*9;n<line*9+9;n++){
+    const stop=document.createElement('button');
+    const number=document.createElement('small'),label=document.createElement('span'),stats=document.createElement('small');
+    number.className='number';
+    number.textContent=String(n+1).padStart(2,'0');
+    label.textContent=names[n];
+    let done=0;
+    for(let i=start(n);i<start(n+1);i++)if(known.has(i))done++;
+    stats.textContent=done+' / '+(start(n+1)-start(n));
+    stop.style.setProperty('--stop','url("scene'+line+'-'+n%9+'.webp")');
+    stop.setAttribute('aria-label',names[n]+'，已掌握 '+stats.textContent);
+    if(n===station())stop.setAttribute('aria-current','true');
+    stop.append(number,label,stats);
+    stop.onclick=()=>{
+      $('map').close();
+      if(n!==station()||session)changeStation(n);
+    };
+    $('stops').append(stop);
+  }
+}
+titles.forEach((title,line)=>{
+  const button=document.createElement('button');
+  button.textContent=title;
+  button.onclick=()=>showLine(line);
+  $('routes').append(button);
+});
+$('route').onclick=()=>{showLine(pack());$('map').showModal()};
+$('closeMap').onclick=()=>$('map').close();
+$('map').onclick=e=>{
+  if(e.target!==$('map'))return;
+  const rect=e.target.getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close();
+};
+function advance(){
+  if($('map').open||$('drawer').open){pending=true;return}
+  move(1);
+}
+for(const id of ['map','drawer'])$(id).addEventListener('close',()=>{
+  if(pending)moveTimer=setTimeout(advance,450);
+});
+
+const card=$('card');
+card.addEventListener('click',e=>{
+  if(!quiz&&!$('show').hidden&&!e.target.closest('button'))$('show').click();
+});
+let finger;
+card.addEventListener('touchstart',e=>{
+  finger=e.touches.length===1?{at:pos,x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+},{passive:true});
+card.addEventListener('touchcancel',()=>{finger=null});
+card.addEventListener('touchend',e=>{
+  const from=finger;
+  finger=null;
+  if(!from||from.at!==pos||e.touches.length)return;
+  const dx=e.changedTouches[0].clientX-from.x,dy=e.changedTouches[0].clientY-from.y;
+  if(Math.abs(dx)<Math.max(48,card.clientWidth*.16)||Math.abs(dx)<1.6*Math.abs(dy))return;
+  // Consume the browser's synthetic click so a swipe never answers a question.
+  if(e.cancelable)e.preventDefault();
+  $(dx<0?'next':'prev').click();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    card.animate?.([{transform:'translateX('+(dx<0?10:-10)+'px)',opacity:.88},{transform:'none',opacity:1}],{duration:160,easing:'ease-out'});
+  }
+},{passive:false});
+
 document.addEventListener('keydown',e=>{
-  if(e.repeat||$('drawer').open||e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.repeat||$('drawer').open||$('map').open||e.target.matches('select,input')||e.altKey||e.metaKey||e.ctrlKey)return;
   if(quiz&&/^[1-4]$/.test(e.key))$('options').children[+e.key-1].click();
   if(e.key==='ArrowRight')$('next').click();
   if(e.key==='ArrowLeft')$('prev').click();

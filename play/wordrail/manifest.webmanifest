@@ -1,0 +1,12 @@
+{
+  "name": "WordRail · 词轨",
+  "short_name": "WordRail",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./?v=51500",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#122039",
+  "theme_color": "#162c44",
+  "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]
+}
