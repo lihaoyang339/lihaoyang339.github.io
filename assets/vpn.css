@@ -1,0 +1,39 @@
+.vpn-page .guide-head{padding:24px 0 32px}
+.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.clients a{display:flex;align-items:center;gap:15px;padding:15px 22px;border-radius:15px;background:#ffffff05;border:1px solid #ffffff25;transition:background .18s,border-color .18s}
+.clients a:hover{border-color:#ffffff80;background:#ffffff09}
+.clients [aria-current]{background:#8adab914;border-color:#8adab998;color:var(--tone)}
+.clients strong,.clients em,.clients small{display:block}
+.clients strong{font-size:21px;line-height:1.32;letter-spacing:-.025em}
+.clients small,.clients em{color:#b5bac3;font-size:13px;font-style:normal}
+.clients [aria-current] small{color:var(--tone)}
+.clients strong{margin:3px 0}
+.vpn-page .guide-head h1{font-size:clamp(32px,4.4vw,54px)}
+.vpn-page .lead-links{margin-top:20px}
+.vpn-page .lead-links a{font-size:14px;padding:11px 17px}
+.vpn-page .guide-step{padding-block:35px}
+.vpn-page .toc{top:12px;max-height:calc(100dvh - 24px);padding-block:19px;overflow:auto;scrollbar-width:thin}
+.vpn-page .toc a{padding:7px 0}
+.vpn-page .credits{margin-top:22px;color:var(--dim);font-size:14px}
+.vpn-page .credits .step-links{margin-top:3px;gap:0 18px}
+.vpn-page .credits a{font-size:13px}
+@media(max-width:1100px){.vpn-page .toc{max-height:none}.clients a{padding:14px;gap:10px}}
+@media(max-width:740px){
+ .clients a{padding:12px 4px;text-align:center;display:block;border-radius:12px}
+ .clients svg{margin:0 auto 7px;width:20px}
+ .clients strong{font-size:clamp(12px,3.4vw,18px);margin:4px 0 0;white-space:nowrap}
+ .clients small{font-size:clamp(10px,2.65vw,13px)}
+ .clients em{display:none}
+ .clients{gap:6px;margin-bottom:26px}
+ .vpn-page .guide-head{padding:18px 0 25px}
+ .vpn-page .guide-head p{font-size:14px}
+ .vpn-page .lead-links{gap:7px}
+ .vpn-page .lead-links a{font-size:13px;padding:10px 14px;gap:6px}
+ .vpn-page .toc{padding-block:12px}
+ .vpn-page .guide-step{padding:27px 0}
+}
+@media(max-width:390px){
+ .clients strong{font-size:11.5px}
+ .vpn-page .guide-head h1{font-size:27px}
+ .vpn-page .lead-links a{font-size:12px;padding:9px 10px}
+}
