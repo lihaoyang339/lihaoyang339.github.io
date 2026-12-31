@@ -47,6 +47,11 @@ const galleryData = {
       "img": "assets/screens/hangnotes-2.png",
       "zh": "深色模式下，当前便签和它的子任务一起展开。点文件名就能回到作业。",
       "en": "In dark mode the selected note opens above its checklist. Click the file name to return to the assignment."
+    },
+    {
+      "img": "assets/screens/hangnotes-3.png",
+      "zh": "在便签编辑器里把资料和子任务放在一起。做完一项就勾掉，回到屏幕顶边还可以直接打开关联的资料。",
+      "en": "Attach the material and break a note into subtasks in the editor. Check off a step, then reopen the linked material from the top of the screen."
     }
   ],
   "wordrail": [
@@ -57,6 +62,11 @@ const galleryData = {
     },
     {
       "img": "assets/screens/wordrail-2.jpg",
+      "zh": "第五题答对时，五盏灯一起亮起。每次连对都会升调，点亮第五盏时还会听见一小段旋律。",
+      "en": "The fifth correct answer lights the last lamp. The pitch rises on each hit and a short tune plays when all five are lit."
+    },
+    {
+      "img": "assets/screens/wordrail-3.jpg",
       "zh": "在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。",
       "en": "Balance the music and ambient sound. The streak preview plays the rising cues and the five-answer reward."
     }
@@ -71,18 +81,33 @@ const galleryData = {
       "img": "assets/screens/hci-pro-2.jpg",
       "zh": "连接前可以从概览检查戒指状态，再从侧栏切换音乐、视频、演示或快捷键模式。",
       "en": "Check the ring status in Overview and choose music, video, presentation or shortcut mode in the sidebar."
+    },
+    {
+      "img": "assets/screens/hci-pro-3.jpg",
+      "zh": "切换到 PPT 模式后，在「戒指姿态」里查看可记录的姿势。录制动作需要连接黑鲨 Ring 2。",
+      "en": "After switching to presentation mode, the ring posture panel shows the poses available to record. Recording requires a connected Black Shark Ring 2."
     }
   ],
   "byte": [
     {
       "img": "assets/screens/byte-1.png",
-      "zh": "按住头部时，Byte 眯起眼睛，头顶冒出爱心。这是从 Mac 应用运行时截取的透明画面，已放大。",
-      "en": "Hold the cat’s head to see it close its eyes and show a heart. This enlarged frame comes from the running Mac app’s transparent layer."
+      "zh": "我在看画面，Byte 也趴在窗口边上。把鼠标移到它脸旁边，它会跟着看。",
+      "en": "Byte rests on the edge of the window. Move the pointer near its face and its eyes follow."
     },
     {
       "img": "assets/screens/byte-2.png",
-      "zh": "平时小猫就坐在桌面上。它没有固定的主窗口，可以直接在猫身上互动。",
-      "en": "The cat sits on the desktop. Interact with the cat itself without opening a main window."
+      "zh": "在浏览器里打开项目页，Byte 就坐在工具栏边。切换标签页时也能直接逗它。",
+      "en": "While I browse a project, Byte sits by the toolbar. I can still play with it as I move between tabs."
+    },
+    {
+      "img": "assets/screens/byte-3.png",
+      "zh": "打字的时候，小猫从输入框下沿探出头来。不用切到另外一个窗口。",
+      "en": "As I type, the cat peeks up from the bottom of the message box. There is no separate pet window to open."
+    },
+    {
+      "img": "assets/screens/byte-4.png",
+      "zh": "Byte 在程序坞上方趴下来，眼睛转起了圈，头顶还冒出几颗星星。",
+      "en": "Byte lands just above the Dock with spinning eyes and a few stars over its head."
     }
   ],
   "slate": [
@@ -95,13 +120,28 @@ const galleryData = {
       "img": "assets/screens/slate-2.jpg",
       "zh": "进入全屏模式后，场次、镜号和条次占据画面中心，摄影机能直接拍下这一条的信息。",
       "en": "Full screen puts scene, shot and take in large type so the camera can record them at the start of the take."
+    },
+    {
+      "img": "assets/screens/slate-3.jpg",
+      "zh": "第一条标为 NG，第二条标为好条。两次打板都留在记录里，板上的条次已自动走到 3。",
+      "en": "I marked the first take NG and the second as a keeper. Both remain in the log, and the slate has advanced to take 3."
     }
   ],
   "vex-override": [
     {
       "img": "assets/screens/vex-override-1.jpg",
+      "zh": "开始比赛，用键盘把红方机器人开进场内。顶部计时器正在走，底部手柄图显示操控状态。",
+      "en": "I started the match and drove the red robot onto the field using the keyboard. The clock runs above the field and the controls appear below."
+    },
+    {
+      "img": "assets/screens/vex-override-2.jpg",
       "zh": "从侧栏选择练习模式。红蓝两区、机器人和得分目标都能在同一视野里看清。",
       "en": "Choose a practice mode in the sidebar. The same view shows the robot, scoring targets and both sides of the field."
+    },
+    {
+      "img": "assets/screens/vex-override-3.jpg",
+      "zh": "选单人模式，设置机器人、起点和阵营。右边的缩略图能帮你对照起跑方向。",
+      "en": "Choose solo play, configure the robot and pick a starting point and alliance. The field diagram shows which way the robot will face."
     }
   ],
   "daixu": [
@@ -126,6 +166,11 @@ const galleryData = {
       "img": "assets/screens/airpoint-2.png",
       "zh": "先戴好支持头部追踪的 AirPods Pro，再校准正前方。截图时没有连接耳机，角度读数为零。",
       "en": "Wear compatible AirPods Pro and calibrate your forward position. The angles read zero here because no headphones were connected."
+    },
+    {
+      "img": "assets/screens/airpoint-3.png",
+      "zh": "在设备状态里检查头部追踪、权限和连接情况。截图时耳机与戒指均未连接。",
+      "en": "The status panel shows head tracking, permissions and connections. Neither headphones nor a ring were connected for this capture."
     }
   ],
   "limedict": [
@@ -133,6 +178,11 @@ const galleryData = {
       "img": "assets/screens/limedict-1.jpg",
       "zh": "选中一道题，按 ⌥ Z。青柠把题型、思路、步骤和易错点排在同一张卡里。图中使用示例问答，展示应用内置的讲解界面。",
       "en": "Select a problem and press ⌥ Z. The card explains the concept, steps and likely mistake. This is the app’s actual panel with a sample question and answer."
+    },
+    {
+      "img": "assets/screens/limedict-2.jpg",
+      "zh": "看完答案，直接在下方追问「如果先打折再涨价呢？」这段示例对话用同一件外套，解释了为什么顺序变了，结果却一样。",
+      "en": "Ask a follow-up in the same panel. In this sample conversation, reversing the discount and the price rise gives the same result because the two multipliers commute."
     }
   ],
   "fpv-sim": [
@@ -145,6 +195,16 @@ const galleryData = {
       "img": "assets/screens/fpv-sim-2.jpg",
       "zh": "贴近地面穿过树林时，用树干在画面中的移动速度判断离障碍还有多远。",
       "en": "On a low forest pass, the speed of the trunks across the frame helps you judge your distance from obstacles."
+    },
+    {
+      "img": "assets/screens/fpv-sim-3.jpg",
+      "zh": "进入「自由飞行」，选择起飞点、飞控模式、碰撞和风力。相同的路线可以换一套条件再飞一次。",
+      "en": "In Free Flight choose the launch point, controls, collisions and wind. Fly the same route again under different conditions."
+    },
+    {
+      "img": "assets/screens/fpv-sim-4.jpg",
+      "zh": "点击起飞，用 W 推油门。画面左侧保留了键盘提示，可以边飞边熟悉偏航、俯仰和横滚。",
+      "en": "After takeoff I used W to raise the throttle. The keyboard guide stays on the left while you learn yaw, pitch and roll."
     }
   ],
   "imu-air-mouse": [
@@ -152,11 +212,26 @@ const galleryData = {
       "img": "assets/screens/imu-air-mouse-1.jpg",
       "zh": "在 IMU Studio 选择 USB、蓝牙或 Wi-Fi，再查看传感器数据。截图为离线状态，曲线区还没有读数。",
       "en": "Choose USB, Bluetooth or Wi-Fi in IMU Studio to see sensor data. This offline view has no live readings."
+    },
+    {
+      "img": "assets/screens/imu-air-mouse-2.jpg",
+      "zh": "从 USB 切到 BLE，按名称选择要连接的蓝牙设备。截图停在连接前，没有填入模拟的传感器读数。",
+      "en": "Switch from USB to BLE to choose a device by name. This capture stops before pairing, so the sensor values remain blank."
+    },
+    {
+      "img": "assets/screens/imu-air-mouse-3.jpg",
+      "zh": "切到 Wi-Fi 时，连接栏改为填写 ESP32 的数据地址。连上硬件后才能查看实时姿态和校准方向。",
+      "en": "Wi-Fi mode asks for the ESP32 data address. Live orientation and direction calibration require a connected sensor."
     }
   ],
   "sms-link": [
     {
       "img": "assets/screens/sms-link-1.jpg",
+      "zh": "我用一场校园剧彩排做测试，把时间、地点、30 秒预告片和两段演员采访写在同一个框里。这是本地示例，没有发出申请。",
+      "en": "For this local example I entered a school rehearsal, its time and venue, a 30-second trailer and two cast interviews. No request was submitted."
+    },
+    {
+      "img": "assets/screens/sms-link-2.jpg",
       "zh": "拍摄申请从确认申请人身份开始。图中是 SMS Link 的空白入口，没有提交表单。",
       "en": "The request flow starts with the organizer’s identity. This is the empty SMS Link intake screen. No request was submitted."
     }
@@ -201,13 +276,45 @@ const galleryData = {
     },
     {
       "img": "assets/screens/cutbook-5.jpg",
-      "zh": "12 组组合音效用橙线标出画面切点。可以试听、下载分轨，或直接放进项目。",
-      "en": "An orange marker shows the cut in each of the 12 sound kits. Preview a kit, download its stems or add it to a project."
+      "zh": "打开组合音效库，可以试听 12 组基础组合和 8 组快切音效。橙线标出画面切点，分轨下载包中也有切点表。",
+      "en": "Browse 12 standard kits and 8 fast-cut kits. Orange lines mark the picture cuts. The stem downloads include cue sheets."
     },
     {
       "img": "assets/screens/cutbook-6.jpg",
       "zh": "音乐与音效库支持筛选和试听。每项旁边的 CC0 链接指向该素材的来源。",
       "en": "Filter and preview the library. The CC0 link beside each item opens its source page."
+    },
+    {
+      "img": "assets/screens/cutbook-7.jpg",
+      "zh": "切到英文界面后，刚才的毕业混剪项目仍然打开，镜头和声音保持在原来的时间点。",
+      "en": "Switching to English keeps the graduation edit open with pictures and sounds at the same positions."
+    }
+  ],
+  "ascii-cinema": [
+    {
+      "img": "assets/screens/ascii-cinema-1.jpg",
+      "zh": "把 Byte 的录屏拖进字符影院，选「字符」和「彩色」。在 240 列的预览里，连小猫的轮廓都是一行行字符拼出来的。",
+      "en": "I dropped a recording of Byte into ASCII Cinema and chose colored text. In this 240-column preview even the outline of the cat is built out of characters."
+    },
+    {
+      "img": "assets/screens/ascii-cinema-2.jpg",
+      "zh": "切到「满字符」，用色块拼出同一帧。比较窗外的天空和小猫的轮廓，就能看出两种渲染方式的差别。",
+      "en": "Switch to block characters to see the same frame in solid color cells. Compare the sky and the outline of the cat in the two previews."
+    },
+    {
+      "img": "assets/screens/ascii-cinema-3.jpg",
+      "zh": "换一段 WordRail 的车窗风景，选 160 列和荧光绿。右侧可以调整亮度与对比度，边调边看夜景的细节。",
+      "en": "For the WordRail clip I chose 160 columns and phosphor green. The brightness and contrast controls help bring out details in the night scene."
+    },
+    {
+      "img": "assets/screens/ascii-cinema-4.jpg",
+      "zh": "把车窗片段改成彩色、240 列、每秒 15 帧，分析后导出。这个 12 秒的无声示例从 2.33 MB 变成了约 0.32 MB 的网页。",
+      "en": "I exported the window scene in color at 240 columns and 15 fps. This particular 12-second silent clip went from 2.33 MB to a web page of about 0.32 MB."
+    },
+    {
+      "img": "assets/screens/ascii-cinema-5.jpg",
+      "zh": "打开导出的网页，按播放就能看到夜色里的灯光在字符间移动。空格暂停，按 F 切换全屏。",
+      "en": "Open the exported page and press play to watch the lights pass through rows of text. Space pauses playback and F toggles full screen."
     }
   ]
 }
@@ -256,3 +363,15 @@ gallery.addEventListener('touchend', e => {
  finger = null
  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)*1.5) showShot(dx > 0 ? 1 : -1)
 }, {passive:true})
+
+function revealLinkedApp(){
+ const target = articles.find(el => '#' + el.id === location.hash)
+ if (!target || !target.hidden) return
+ choice='all'
+ $('platform').value='all'
+ $('downloads').checked=false
+ update()
+ target.scrollIntoView({block:'start'})
+}
+window.addEventListener('hashchange',revealLinkedApp)
+revealLinkedApp()

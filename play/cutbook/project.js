@@ -40,10 +40,11 @@ function rankSongs(){
  return sounds.filter(t=>!t.kind).sort((a,b)=>rank(b)-rank(a))
 }
 function plannedKits(){
- const sorted=orderKits(brief.key,brief.mood,brief.cut);
+ const sorted=orderKits(brief.key,brief.mood,brief.cut).filter(k=>!brief.commercial||k.cc0);
  const fit=k=>k.mark<=cutTime()+.001&&k.secs-k.mark<=brief.duration-cutTime()+.001;
  const high=sorted.filter(fit);
  if(brief.voice)high.sort((a,b)=>Number(['air','tide','drift','frame'].includes(b.k.slice(4)))-Number(['air','tide','drift','frame'].includes(a.k.slice(4))));
+ if(brief.quick)high.sort((a,b)=>Number(b.cuts?.length>1)-Number(a.cuts?.length>1));
  return [...high,...sorted.filter(k=>!fit(k))]
 }
 function refreshSuggestions(force=false){
@@ -59,7 +60,7 @@ function setupStory(){
 }
 function beginProject(k){
  const key=k?.styles[0]||'campus';
- brief={key,mood:routes[key][0],duration:lengthOf(get(key)),name:'',voice:['portrait','food'].includes(key),kit:k?.k,fixed:!!k};
+ brief={key,mood:routes[key][0],duration:lengthOf(get(key)),name:'',voice:['portrait','food'].includes(key),kit:k?.k,fixed:!!k,commercial:!!k?.cc0,quick:k?.cuts?.length>1};
  setupStory();opened=null;
  show(`<div class="flowHeader"><h2 id="panel-title">新建项目</h2><div id="flowSteps"></div></div>
  <div id="flowMain"></div><div id="flowFoot"></div>`,'projectFlow');
@@ -74,6 +75,7 @@ function directionView(){
  <div class="shotChoices">${library.map(e=>`<button data-direction="${e.id}" aria-pressed="${b.key===e.id}">${imageTag(e)}<span>${e.title}</span>${icon('check')}</button>`).join('')}</div>
  <div class="flowTuning"><div><strong>想让观众感到</strong><div class="flowChips">${choices(Object.keys(moods),b.mood,'mood')}</div></div>
  <div><strong>声音主角</strong><div class="flowChips">${choices(['音乐','旁白 / 采访'],b.voice?'旁白 / 采访':'音乐','voice')}</div></div></div>
+ <div class="briefOptions"><button data-cleared aria-pressed="${b.commercial}">${b.commercial?icon('check'):icon('filter')}仅用商用音效</button><button data-quick aria-pressed="${b.quick}">${b.quick?icon('check'):icon('layers')}优先快切</button></div>
  ${b.fixed?`<p class="flowHint">已带入组合 · ${projectKit().title}</p>`:''}`
 }
 const promptIdea=()=>routes[brief.key][brief.alt?3:2];
@@ -89,7 +91,7 @@ function storyView(){
 }
 function draftMix(){
  const m=defaultsMix();
- m.song=brief.song;
+ m.song=brief.song;m.cc0=brief.commercial;
  m.levels=brief.voice?[-7,-3,-1,-5,-6]:[0,0,0,0,0];
  if(brief.kit)m.bundles=[makeBundle(projectKit(),cutTime(),brief.duration,brief.cut)];
  return m
@@ -127,8 +129,8 @@ function recommendations(){
  <a class="toSource" href="${esc(song.url)}" target="_blank" rel="noopener">${icon('download')}取用完整配乐</a>
  </section>
  <section><div class="draftTitle"><strong>组合音效</strong><button data-swap="kit">换一批</button></div>
- ${fx.map(t=>`<div class="draftRow ${b.kit===t.k?'chosen':''}">${playSample(t,t.title)}<button data-choice="${t.k}" aria-pressed="${b.kit===t.k}"><strong>${t.title}</strong><span>${t.name} · ${t.layers.length} 层 · 提前 ${t.mark.toFixed(2)} 秒</span></button>${bookmark(t.k,t.name)}</div>`).join('')}
- <p>${k.tip}${early?'片长不足的部分将自动裁切。':''}</p>${kitDL(k)}
+ ${fx.map(t=>`<div class="draftRow ${b.kit===t.k?'chosen':''}">${playSample(t,t.title)}<button data-choice="${t.k}" aria-pressed="${b.kit===t.k}"><strong>${t.title}</strong><span>${t.cc0?'CC0 · ':''}${t.name} · ${t.cuts?.length>1?t.cuts.length+' 切':t.layers.length+' 层'} · ${t.mark.toFixed(2)} s</span></button>${bookmark(t.k,t.name)}</div>`).join('')}
+ <p>${k.tip}${early?'片长不足的部分将自动裁切。':''}</p><div class="kitStatus">${licenceBadge(k)}${kitDL(k)}</div>
  </section></div>
  <div class="audition"><button data-demo="project">${icon('play')}合听切点</button><div class="demoProgress"><span id="demoPlay"></span><i></i></div><span id="demoClock">${time(cutTime())}</span></div>
  <div class="flowHint">点播放键单听，点名称选用。合听会加入动作与环境声。创建后可在五轨时间线继续调整。</div>`
@@ -210,6 +212,16 @@ document.addEventListener('click',ev=>{
   }
   showFlow(0)
  }
+ if('cleared'in d||'quick'in d){
+  if('cleared'in d){b.commercial=!b.commercial;if(b.commercial&&!projectKit()?.cc0)b.fixed=false}
+  else{b.quick=!b.quick;b.fixed=false}
+  if(!b.fixed)b.kit=plannedKits()[0].k;b.kitPage=0;
+  const dur=+$('#draftSecs').value;
+  if(Number.isInteger(dur)&&dur>=10&&dur<=3600&&dur!==b.duration){
+   b.duration=dur;b.parts=scaled({parts:b.parts},dur).map(r=>[r.end-r.start,r.name,r.body])
+  }
+  showFlow(0)
+ }
  if(d.mood||d.voice){
   if(d.mood)b.mood=d.mood;else b.voice=d.voice!=='音乐';
   refreshSuggestions(true);
@@ -222,13 +234,13 @@ document.addEventListener('click',ev=>{
   showFlow(2)
  }
  if(d.swap){
-  const page=d.swap+'Page',n=d.swap==='kit'?kits.length:rankSongs().length;
+  const page=d.swap+'Page',n=d.swap==='kit'?plannedKits().length:rankSongs().length;
   b[page]=(b[page]+1)%Math.max(1,Math.ceil((n-1)/2));showFlow(2)
  }
  if(d.demo)audition()
 });
 const linkParams=new URLSearchParams(location.search);
-if(linkParams.has('kits'))gotoPage('kits');
+if(linkParams.has('quick')){gotoPage('kits');kitFilter='快切';render()}
+else if(linkParams.has('kits'))gotoPage('kits');
 else if(linkParams.has('new'))beginProject(kitBy(linkParams.get('new')));
 else if(library.some(e=>e.id===linkParams.get('style')))detail(linkParams.get('style'));
-

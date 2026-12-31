@@ -20,9 +20,10 @@ const sceneTime=p=>{
  const i=Math.min(workRows.length-1,Math.floor(v)),row=workRows[i];
  return row.start+(v-i)*(row.end-row.start);
 };
-const defaultsMix=()=>({song:null,fx:[],edits:{},levels:[0,0,0,0,0],extra:[],bundles:[]});
+const defaultsMix=()=>({song:null,fx:[],edits:{},levels:[0,0,0,0,0],extra:[],bundles:[],cc0:false});
 function normalizeMix(m={}){
  const result=defaultsMix(),safeKey=k=>typeof k==='string'&&/^[pmf][a-z0-9]{1,20}$/.test(k);
+ result.cc0=m.cc0===true;
  if(safeKey(m.song))result.song=m.song;
  if(Array.isArray(m.fx))result.fx=m.fx.slice(0,3600).map(k=>safeKey(k)?k:null);
  result.levels=lanes.map((l,i)=>clamp(Number(m.levels?.[i])||0,-36,6));
@@ -81,6 +82,18 @@ function buildScore(){
    if(next.start<c.end)c.end=Math.min(c.end,Math.max(c.start+.04,next.start));
   }
  }
+ if(mixPrefs.cc0){
+  score=score.filter(c=>!c.lane||reviewed.includes(c.t.k));
+  const subtle=['travel','campus','portrait','road','food','night'].includes(key);
+  const accents=subtle?['f4','f16','f4','f15','f35']:['f9','f1','f10','f43','f33'];
+  workRows.forEach((r,i)=>{
+   if(i>=5||score.some(c=>c.lane&&Math.abs(c.point-r.start)<.1))return;
+   const lane=[1,3,1,3,4][i],id=['a','h','a','h','e'][i]+(8800+i);
+   const t=soundBy(accents[i]);
+   add(id,lane,r.start,t,Math.min(measure(t)[0],(r.end-r.start)*.84),subtle?-6:-2)
+  });
+ }
+
  applyBundles();
  score=score.filter(c=>c.end-c.start>.025).sort((a,b)=>a.start-b.start||a.lane-b.lane);
  if(!currentCue())selectedCue='';
@@ -96,6 +109,7 @@ function bedEnvelope(t){
 function scoreEnvelope(c,t){
  const d=c.end-c.start,into=t-c.start,left=c.end-t;
  if(into<0||left<=0)return 0;
+ if(c.mastered)return Math.min(1,into/.006,left/.025);
  if(c.bundle)return Math.min(1,into/Math.min(d*.24,[0,.009,.32,.068,.006][c.lane]),left/Math.min(d*.35,[0,.12,.62,.135,.4][c.lane]));
  const attack=Math.min(d*.24,[.4,.009,.68,.11,.008][c.lane]);
  const release=Math.min(d*.35,[1.25,.16,.74,.15,.42][c.lane]);
@@ -110,6 +124,7 @@ function scoreEnvelope(c,t){
 function duckAt(t){
  let strength=0;
  for(const c of score)if((c.lane===1||c.lane===4)&&laneOpen(c.lane)){
+   if(c.mastered&&c.lane===1)continue;
    const dt=t-c.point;
    if(dt>-.12&&dt<.65)strength=Math.max(strength,Math.min(1,(dt+.12)/.12,(.65-dt)/.56)*(c.lane===4?.43:.24)*Math.min(1,toAmp(mixPrefs.levels[c.lane])));
  }
@@ -121,10 +136,11 @@ const bundlePoint=b=>workRows[b.part]?.start??b.pos*seconds;
 function applyBundles(){
  for(const bundle of mixPrefs.bundles||[]){
   const kit=kitBy(bundle.k),target=bundlePoint(bundle);
+  if(mixPrefs.cc0&&!kit.cc0)continue;
   kit.layers.forEach((l,j)=>{
    const id='b'+bundle.uid+j,edit=mixPrefs.edits[id]||{};
    if(edit.skip)return;
-   const replacement=soundBy(edit.key),alt=replacement?.kind;
+   const replacement=soundBy(edit.key),alt=replacement?.kind&&(!mixPrefs.cc0||reviewed.includes(replacement.k));
    const t=alt?replacement:soundBy(l.key),[duration,attack,peak,rms]=measure(t);
    const point=clamp(target+(edit.move||0),0,seconds-.04);
    const align=l.lane===3?peak:attack;
@@ -144,8 +160,7 @@ function applyBundles(){
     }
     return false
    });
-   score.push({id,lane:l.lane,point,start,end,offset,t,gain,pan:0,loop:false,bundle:bundle.uid,pack:kit.k});
+   score.push({id,lane:l.lane,point,start,end,offset,t,gain,pan:0,loop:false,mastered:t.stem,bundle:bundle.uid,pack:kit.k});
   })
  }
 }
-

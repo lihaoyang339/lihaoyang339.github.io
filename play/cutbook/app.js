@@ -94,7 +94,7 @@ function matches(e,q,music=e.music){
   return q.every(part=>{
     const range=e.bpm.split(/[-–]/).map(Number);
     if(/^\d{2,3}(bpm)?$/.test(part)&&range[0])return parseInt(part)>=range[0]&&parseInt(part)<=(range[1]||range[0]);
-    return part==='bpm'?!!e.bpm:hay.includes(part);
+    return part==='bpm'?!!e.bpm:hay.includes(part)||englishMatch(hay,part);
   });
 }
 function card(e){
@@ -195,13 +195,14 @@ function notes(id){
     <button class="outline" data-action="edit">${icon('pen')}${custom(e)?'编辑词条':'用此模板新建'}</button></div></div>`,'detail');
   timeline();
 }
+const exportText=s=>english?englishText(s):s;
 function toSRT(e,duration){
   const stamp=s=>pad(Math.floor(s/3600))+':'+time(s%3600)+',000';
-  return scaled(e,duration).map(({start,end,name,body},i)=>`${i+1}\n${stamp(start)} --> ${stamp(end)}\n【${name}】${body}\n`).join('\n');
+  return scaled(e,duration).map(({start,end,name,body},i)=>`${i+1}\n${stamp(start)} --> ${stamp(end)}\n【${exportText(name)}】${exportText(body)}\n`).join('\n');
 }
 function copyPlan(){
-  const plan=scaled(opened,seconds).map(r=>time(r.start)+'–'+time(r.end)+'  '+r.name+'  '+r.body).join('\n');
-  copyText([opened.title+' · '+opened.name+' · '+seconds+'s',plan,...opened.music.map(query)].join('\n'));
+  const plan=scaled(opened,seconds).map(r=>time(r.start)+'–'+time(r.end)+'  '+exportText(r.name)+'  '+exportText(r.body)).join('\n');
+  copyText([exportText(opened.title)+' · '+exportText(opened.name)+' · '+seconds+'s',plan,...opened.music.map(query)].join('\n'));
 }
 
 const actions={
@@ -221,7 +222,7 @@ document.addEventListener('click',event=>{
   const d=target.dataset;
   if(d.page){if(panel.open)dismiss();gotoPage(d.page)}
   else if(d.action)actions[d.action]();
-  else if(d.term){search.value=search.value===d.term?'':d.term;render()}
+  else if(d.term){const w=english?englishText(d.term):d.term;search.value=search.value===w?'':w;render()}
   else if('cat' in d){cat=d.cat;render()}
   else if(d.filter){filters[d.filter]=d.value;render()}
   else if(d.layout){layout=d.layout;render()}
@@ -251,7 +252,7 @@ search.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){search
 if(!/Mac|iPhone|iPad/.test(navigator.platform))$('kbd').textContent='Ctrl K';
 let dirty=false;
 function tryClose(){
-  if(panel.classList.contains('editing')&&dirty&&!confirm('放弃未保存的编辑？'))return;
+  if(panel.classList.contains('editing')&&dirty&&!confirm(exportText('放弃未保存的编辑？')))return;
   dirty=false;dismiss();
 }
 let photo='',editingId='';
@@ -278,7 +279,7 @@ function editor(from){
   editingId=from&&custom(from)?from.id:'';
   const e=from||{title:'',pace:'中节奏',category:cat||'宣传片',tags:[],parts:[[5,'开场',''],[20,'主体',''],[5,'收尾','']],music:[]};
   photo=e.image||'';
-  const opt=(v,d)=>`<option ${d===v?'selected':''}>${v}</option>`;
+  const opt=(v,d)=>`<option value="${esc(v)}" ${d===v?'selected':''}>${v}</option>`;
   show(`<div class="inner standalone"><h2 id="panel-title">${editingId?'编辑词条':'新增词条'}</h2>
   <form id="editor">
     <div class="formtop">
@@ -338,7 +339,7 @@ function editor(from){
 function removeEntry(){
   if(!opened||!custom(opened))return;
   const id=opened.id;
-  if(confirm('确定删除「'+opened.title+'」？此操作无法撤销。')&&save({entries:db.entries.filter(e=>e.id!==id),mix:Object.fromEntries(Object.entries(db.mix||{}).filter(([k])=>k!==id)),saved:db.saved.filter(x=>x!==id)})){
+  if(confirm(exportText('确定删除「'+opened.title+'」？此操作无法撤销。'))&&save({entries:db.entries.filter(e=>e.id!==id),mix:Object.fromEntries(Object.entries(db.mix||{}).filter(([k])=>k!==id)),saved:db.saved.filter(x=>x!==id)})){
     dismiss();render();notify('已删除词条')
   }
 }

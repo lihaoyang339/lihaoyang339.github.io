@@ -1,0 +1,62 @@
+.switchLang{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.82rem;min-width:41px;height:32px;letter-spacing:.03em;border:1px solid #44454b;border-radius:7px;color:#eee;flex-shrink:0}
+.switchLang:hover{background:#34353b}.top-actions{gap:13px}.switchLang[aria-label]{padding-inline:7px}
+dialog>.switchLang{position:absolute;top:18px;right:65px;z-index:5;background:#15161af0}
+dialog.projectFlow .flowHeader{padding-right:120px}
+dialog .standalone h2{padding-right:95px}
+.kitMeta{justify-content:space-between;margin:-4px 0 18px}.kitMeta>div,.kitStatus,.briefOptions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.kitZip.privateZip{color:#c7c8ce}
+.kitGrid .kitCard p{min-height:3.3em;margin:14px 0 10px}
+.kitStatus{justify-content:space-between;align-items:start;margin:10px 0 14px;gap:6px}
+.lic{font-size:.81rem;color:#bcbfcb;display:inline-block;line-height:1.65}
+.lic.clear{color:#92e3c3}
+.kitStatus details{color:#b9bec9;font-size:.86rem;cursor:pointer}
+.kitStatus details[open]{width:100%}.credits{display:grid;gap:5px;padding:10px 0}.credits a:hover{color:var(--warm)}
+.kitMini .lic{margin-top:8px}.kitMini .kitClock{gap:6px;flex-wrap:wrap}.kitMini .kitClock span{font-size:.77rem}
+.kitWave u{position:absolute;top:0;height:100%;width:1px;background:#ffc49199}
+.kitWave u:before{content:"";position:absolute;top:0;left:-1.5px;width:4px;height:5px;background:#ffb476}
+.cutTick{position:absolute;top:0;height:13px;width:2px;box-shadow:0 0 3px #111;pointer-events:none;background:#ffc97e;z-index:3}
+.briefOptions{margin-top:12px;gap:9px}
+.briefOptions button,.safeMode{display:flex;align-items:center;gap:6px;background:#26272c;color:#dadddf;border-radius:6px;padding:8px 11px;font-size:.88rem;border:1px solid #414247}
+.safeMode{margin-bottom:9px;width:100%;font-size:.87rem}
+.briefOptions button[aria-pressed=true],.safeMode[aria-pressed=true]{background:#18362f;border-color:#32695b;color:#a1eed1}
+.briefOptions svg,.safeMode svg{width:16px;height:16px}.soundDraft .kitStatus{margin:0 4px}
+.kitMeta .kitZip{font-size:.89rem}
+:lang(en) .inspect-tabs button{font-size:.81rem}
+:lang(en) .tag,:lang(en) .tags span{font-size:.8rem}
+:lang(en) .flowChips button{padding-inline:10px}
+:lang(en) .ideaPart button{padding-inline:6px;font-size:.85rem}
+:lang(en) .st-head>div{gap:12px}
+:lang(en) .partTitle strong{font-size:.88rem}
+:lang(en) .partTitle b{font-size:.77rem}
+:lang(en) .kitGrid .kitCard p{min-height:4.9em}
+:lang(en) .draftRow span{font-size:.8rem}
+:lang(en) .kitMini .kitTop strong{font-size:.85rem}
+:lang(en) .mixSelect button{font-size:.75rem;padding-inline:4px}
+:lang(en) .trackAudio span{font-size:.8rem}
+:lang(en) .st-head .switchLang{font-size:.8rem}
+@media(min-width:741px) and (max-height:760px){.shotChoices button{height:69px}.flowTuning{margin-top:12px}.briefOptions{margin-top:10px}}
+@media(max-width:1110px){.top .addEntry{display:none}.top{gap:18px}nav{gap:14px}.top-actions{gap:11px}.top .brand{font-size:1.32rem}nav button svg{display:none}}
+@media(min-width:741px) and (max-width:990px){.top{gap:11px}.top .new{font-size:.83rem;padding-inline:9px}nav{gap:11px}nav button{font-size:.86rem}.top-actions{gap:8px}.avatar{display:none}.top .switchLang{min-width:32px;padding:4px}.st-head button span{display:none}}
+@media(max-width:740px){
+ .top{gap:0}.top-actions{gap:8px}.top .brand{font-size:1.33rem}.top .new{font-size:.8rem;padding-inline:9px}
+ .top .switchLang{min-width:32px;font-size:.78rem;padding-inline:4px}
+ .kitMeta{margin-top:0}.kitMeta>div{gap:9px}.kitMeta .kitZip{font-size:.82rem}
+ dialog.projectFlow .flowHeader{padding-right:110px;padding-left:12px}
+ dialog>.switchLang{top:15px;right:55px;min-width:32px;font-size:.8rem}
+ :lang(en) #flowSteps{gap:10px}:lang(en) #flowSteps button{font-size:.78rem}
+ :lang(en) .st-head>div{gap:5px}
+ .st-head h2{max-width:18vw}.st-head button.switchLang{min-width:32px;font-size:.74rem;padding:0 4px}
+ .flowTuning{gap:8px}.briefOptions button{font-size:.83rem}
+ .top .avatar{display:flex}
+ .shotChoices span{font-size:.82rem}
+}
+@media(max-width:440px){.top .avatar{display:none}.top .brand{font-size:1.3rem}.top .new{gap:4px}.top nav{overflow:auto}.top nav button{font-size:.8rem}
+ :lang(en) #flowSteps button{font-size:.72rem;letter-spacing:-.04em}:lang(en) #flowSteps{gap:7px}.ideaPart button{white-space:normal}
+ .st-head h2{max-width:60px}.st-head{padding-inline:6px;gap:4px}.st-head>div{gap:6px}.st-head .save{width:20px}.briefOptions{gap:6px}.briefOptions button{padding-inline:7px}
+}
+
+@media(min-width:741px){
+ html:lang(en) .trackzone{grid-template-columns:176px minmax(0,1fr)}
+ html:lang(en) .trackAudio span{white-space:nowrap}
+}
+@media(max-width:740px){html:lang(en) .toolbar::before{content:"Style library"}}

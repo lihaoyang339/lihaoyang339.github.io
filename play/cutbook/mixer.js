@@ -91,6 +91,7 @@ function applyButton(t){
 }
 function applySound(t){
  const cue=currentCue();
+ if(activeLane&&mixPrefs.cc0&&!reviewed.includes(t?.k))return notify('已开启商用音效筛选');
  if(!t||!!t.kind!==!!activeLane)return;
  if(activeLane&&(!cue||insertMode)&&mixPrefs.extra.length>=150)return notify('已达到此模板的新增片段上限');
  if(insertMode&&playPos>seconds-.05)return notify('请将播放头移到成片结束前');
@@ -107,7 +108,7 @@ function inspectorTracks(){
  const music=activeLane===0,e=opened;
  const mid=e.bpm?e.bpm.split(/[–-]/).map(Number).reduce((x,y)=>(x+y)/2):100;
  const terms=sideQuery.trim().toLowerCase().split(/\s+/).filter(Boolean),active=currentCue()?.t;
- const tracks=sounds.filter(t=>music===!t.kind&&(sideFilter==='all'||(sideFilter==='saved'?db.saved.includes(t.k):sideFilter==='own'?t.personal:t===active||terms.length||matchSound(t,e)||typeScore(t,activeLane)))&&fitsSearch(t,terms));
+ const tracks=sounds.filter(t=>(music||!mixPrefs.cc0||reviewed.includes(t.k))&&music===!t.kind&&(sideFilter==='all'||(sideFilter==='saved'?db.saved.includes(t.k):sideFilter==='own'?t.personal:t===active||terms.length||matchSound(t,e)||typeScore(t,activeLane)))&&fitsSearch(t,terms));
  const used=new Set(score.filter(c=>c.lane===activeLane).map(c=>c.t));
  const rank=t=>t===active?-10000:used.has(t)?-2000:db.saved.includes(t.k)?-1000:music?Math.abs((t.bpm||600)-mid):(typeScore(t,activeLane)?-20:0)+(t.personal?-1:0)+(t.kind===active?.kind?-3:0);
  tracks.sort((a,b)=>rank(a)-rank(b));return tracks
@@ -124,7 +125,7 @@ function inspectorAudio(){
  const music=sideTab==='music',e=opened;
  const filters=[['match','推荐'],['saved','收藏'],['all','全部']];
  $('#insBody').innerHTML=`${trackMenu()}<div class="cutInfo selectCue">
- <div class="between"><strong>${music?'选配乐':'选音效'}</strong><small id="sideCount"></small></div>
+ <div class="between"><strong>${music?'选配乐':mixPrefs.cc0?'CC0 可商用':'选音效'}</strong><small id="sideCount"></small></div>
  <p>${music&&e.bpm?'建议 '+esc(e.bpm)+' BPM。':''}点播放试听，点 + ${insertMode||!currentCue()?'添加':'替换'}。</p>
  ${music?`<div class="keys">${e.music.map(m=>copyBtn(query(m),m[0],'smallbtn')).join('')}</div>`:''}
   <div class="sideModes">${filters.map(([k,name])=>`<button data-side-mode="${k}" aria-pressed="${sideFilter===k}">${name}</button>`).join('')}</div>
@@ -212,4 +213,3 @@ document.addEventListener('change',ev=>{
 });
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.cueEdit'))editOpen=e.target.open},true);
 window.addEventListener('pagehide',()=>{pauseStudio();stopSound()});
-

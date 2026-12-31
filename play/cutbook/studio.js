@@ -55,8 +55,8 @@ const matchSound=(t,e)=>{
  return library.filter(l=>l.category===e.category).some(l=>t.styles.includes(l.id));
 };
 let audioPlayer=new Audio(),playingKey='',soundTag='',mode='all',tempo='',selectedStyle='',theme='',lastSpecial='';
-const soundBy=k=>trackIndex.get(k);
-const localAudio=t=>t.layers?'kits/'+t.k.slice(4)+'.wav':'audio/'+t.k+'.mp3';
+const soundBy=k=>trackIndex.get(k)||cutStems.find(x=>x.k===k);
+const localAudio=t=>t.stem?'kits/'+t.k+'.flac':t.layers?'kits/'+t.k.slice(4)+'.wav':'audio/'+t.k+'.mp3';
 function downloadLink(t){
  const original=originalFor(t);
  const label=t.personal&&!original?'样音':'下载';
@@ -107,7 +107,7 @@ function listen(key,ratio){
 function licenses(){
  show(`<div class="inner standalone"><h2 id="panel-title">音乐与音效授权</h2>
  <p class="lead">内置素材包括 ${sounds.filter(t=>!t.kind).length} 首音乐和 ${sounds.filter(t=>t.kind&&!t.personal).length} 条音效。内置素材按存档的 CC0 标记收录。点击音频行的 CC0 可查看文件来源。</p>
- <p class="lead">公开版的 12 组组合音效均由内置 CC0 音效混合。每层来源见分轨包的 Cue-Sheet.csv。</p>
+ <p class="lead">商用包只使用核对过的 CC0 音效，附有 License.txt 与切点表。基础组合使用公开音效重新混合，见分轨包中的切点表。</p>
  <p class="lead"><a class="ref" href="https://github.com/0lhi/FreePD" target="_blank" rel="noopener">FreePD 音乐存档</a><br>站内提供短试听和对应的振幅波形，下载按钮指向完整 MP3。BPM 从片段估算，可能出现半速或倍速读数。风格和使用场景为选曲建议。</p>
  <p class="lead"><a class="ref" href="https://github.com/Barty-Bart/motion-graphics/blob/main/skills/sound-effects/LICENSES.md" target="_blank" rel="noopener">Kenney 与 Freesound 音效清单</a><br>收录文件由公开的 CC0 音效包转为 MP3，可直接试听和保存。</p>
  <p class="lead"><a class="ref" href="https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans" target="_blank" rel="noopener">查看 CC0 1.0 说明</a><br>CC0 允许复制、修改和商用，无需署名。交付客户前，建议保存所用素材的授权页面。</p></div>`,'compact')
@@ -121,13 +121,13 @@ function renderSpecial(){
  const box=$('#results');if(page==='kits'){renderKits(words);return}if(page==='saved'){renderSaved(words);return}
  if(learn){
    const lanes=['','选曲','节奏','声音','构图','文字'];
-   const rows=methodRows.filter(r=>(!theme||r[0]===theme)&&words.every(w=>r.join(' ').toLowerCase().includes(w))).sort((a,b)=>b[2]-a[2]);
+   const rows=methodRows.filter(r=>(!theme||r[0]===theme)&&words.every(w=>r.join(' ').toLowerCase().includes(w)||englishMatch(r.join(' '),w))).sort((a,b)=>b[2]-a[2]);
    box.innerHTML=`<div class="libraryTools"><div class="cats">${lanes.map(l=>`<button data-theme="${l}" aria-pressed="${theme===l}">${l||'全部技法'}</button>`).join('')}</div>
     <span class="small">共 ${rows.length} 项 · 按 5 份学习素材统计，每份最多计 1 次</span></div>
     <div class="methodGrid">${rows.map(methodCard).join('')}</div>`;
    if(!rows.length)box.innerHTML+=emptySpecial();return;
  }
- const list=sounds.filter(t=>mode==='all'||(mode==='own'?t.personal:(mode==='fx')===!!t.kind));
+ const list=sounds.filter(t=>mode==='cc0'?reviewed.includes(t.k):mode==='all'||(mode==='own'?t.personal:(mode==='fx')===!!t.kind));
  const styles=library.map(e=>[e.id,e.title]);
  const genres=Array.from(new Set(list.map(t=>t.tag)));
  const results=list.filter(t=>{
@@ -136,11 +136,11 @@ function renderSpecial(){
   return fitsSearch(t,words);
  });
  if(playingKey&&!results.some(t=>t.k===playingKey))stopSound();
- box.innerHTML=`<div class="libraryTools"><div class="cats">${[['all','全部素材'],['bgm','音乐'],['fx','音效']].map(([k,v])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}<button data-page="kits">组合音效包</button></div>
+ box.innerHTML=`<div class="libraryTools"><div class="cats">${[['all','全部素材'],['bgm','音乐'],['fx','音效'],['cc0','可商用']].map(([k,v])=>`<button data-mode="${k}" aria-pressed="${mode===k}">${v}</button>`).join('')}<button data-page="kits">组合音效包</button></div>
   <div class="selects"><select id="pickstyle" aria-label="适用风格">${optionList(styles,selectedStyle,'全部风格')}</select>
   <select id="picktag" aria-label="素材分类">${optionList(genres.map(g=>[g,g]),soundTag,'全部分类')}</select>
-  ${mode==='fx'||mode==='own'?'':`<select id="picktempo" aria-label="BPM 范围">${optionList([['slow','低于 90'],['mid','90–124'],['fast','125 以上']],tempo,'全部 BPM')}</select>`}</div></div>
-  <div class="soundcount"><span>${results.length} 条素材 · ${mode==='own'||mode==='fx'?'可试听或下载，点击 CC0 查看来源':'音乐试听 12 秒，下载为完整曲目'}</span>
+  ${mode==='fx'||mode==='own'||mode==='cc0'?'':`<select id="picktempo" aria-label="BPM 范围">${optionList([['slow','低于 90'],['mid','90–124'],['fast','125 以上']],tempo,'全部 BPM')}</select>`}</div></div>
+  <div class="soundcount"><span>${results.length} 条素材 · ${mode==='cc0'?'已核对 CC0 授权，点击来源可查原始许可。':mode==='own'||mode==='fx'?'可试听或下载，点击 CC0 查看来源':'音乐试听 12 秒，下载为完整曲目'}</span>
   <div class="btns"><button data-action="license">授权说明</button></div></div>
   ${results.length?audioList(results):emptySpecial()}`;
  soundState();
@@ -218,7 +218,7 @@ function drawTracks(){
  <div class="clips titles">${chips(true)}</div>
  <div class="clips shots">${chips()}</div>
  ${drawLanes()}
- <div id="playhead"></div>`;
+ ${mixPrefs.bundles.filter(b=>kitBy(b.k).cc0).map(b=>{const k=kitBy(b.k);return k.cuts.map(f=>bundlePoint(b)-k.mark+f/25).filter(t=>t>=0&&t<seconds).map(t=>`<i class="cutTick" style="left:${t/seconds*100}%"></i>`).join('')}).join('')}<div id="playhead"></div>`;
  showPos(playPos);paintMixer();
 }
 function showPos(p){
@@ -340,4 +340,3 @@ document.addEventListener('change',ev=>{
  else return;
  renderSpecial();
 });
-

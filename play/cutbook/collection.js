@@ -24,7 +24,7 @@ function methodCard(r){
 }
 function fitsSearch(t,words){
  const terms=[t.name,t.file,t.artist,t.tag,t.kind,genreText[t.tag],...(t.styles||[]).flatMap(id=>[get(id).title,get(id).category,...get(id).tags]),t.kind?'音效 sfx':'音乐 配乐 music',t.bpm?t.bpm+' bpm':'','CC0'].join(' ').toLowerCase();
- return words.every(w=>terms.includes(w));
+ return words.every(w=>terms.includes(w)||englishMatch(terms,w));
 }
 function audioList(items){
  visibleSounds=items;limit=36;
@@ -61,6 +61,5 @@ document.addEventListener('click',ev=>{
    $('.soundList').insertAdjacentHTML('beforeend',visibleSounds.slice(limit,limit+36).map(t=>audioItem(t)).join(''));
    limit+=36;b.hidden=limit>=visibleSounds.length;soundState()
  }
- 
-});
 
+});

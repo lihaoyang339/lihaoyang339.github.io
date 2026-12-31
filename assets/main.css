@@ -69,3 +69,12 @@ body:has(dialog[open]){overflow:hidden}
  .viewer-foot:has(button:disabled) .viewer-button{display:none}
 }
 @media(prefers-reduced-motion:reduce){.cover:hover img{transform:none}}
+
+[data-gallery=ascii-cinema]{background:#15191b}
+[data-gallery=byte]{background:#a68e55}
+[data-gallery=byte] img{object-fit:cover}
+article{scroll-margin-top:22px}
+.story{max-width:720px;font-size:17px;line-height:1.76;margin:18px 0;text-wrap:pretty}
+.story a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#858f84}
+.story a:hover{text-decoration-color:currentColor}
+@media(max-width:420px){.story{font-size:16px}.links.builds .demo{padding-inline:7px}}
