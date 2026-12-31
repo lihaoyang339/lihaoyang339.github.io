@@ -11,8 +11,13 @@
 <link rel="stylesheet" href="../../assets/detail.css?v=26edit1">
 <script defer src="../../assets/detail.js?v=26edit1"></script>
 <style>
+.intro-app{container-type:inline-size}
+.get a{font-size:13px;padding-inline:11px;justify-content:center}
+@container(max-width:425px){.get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stage:has(img[src$="wordrail-mobile.jpg"]){aspect-ratio:1.35;background:#122039}
 @media(max-width:610px){.stage:has(img[src$="wordrail-mobile.jpg"]){aspect-ratio:3/4}}
+.thumbs:has(:nth-child(6)){display:grid;grid-template-columns:repeat(6,1fr)}
+@media(max-width:520px){.get{display:grid;grid-template-columns:1fr 1fr}.get a{justify-content:center}.thumbs:has(:nth-child(6)){grid-template-columns:repeat(3,1fr)}.thumbs:has(:nth-child(6)) .thumb{aspect-ratio:1.6}}
 </style>
 </head>
 <body id="top" class="project" style="--stage:#1b212c">
@@ -21,27 +26,29 @@
 <main class="wrap">
 <div class="detail">
 <div class="intro-app">
-<div class="project-line"><div class="kicker">05 / 14　 ·　Android / Web</div><a href="#rating-guide"><span class="rating"><svg class="star" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 1.6 3.21 6.5 7.2 1.04-5.2 5.08 1.22 7.17L12 18l-6.43 3.39 1.22-7.17-5.2-5.08 7.2-1.04z" fill="currentColor" stroke="none"/></svg><span><span lang="zh">实用度</span><span lang="en">Utility</span></span>4.7<small> / 5</small></span></a></div>
+<div class="project-line"><div class="kicker">05 / 14　 ·　macOS / Android / Web</div><a href="#rating-guide"><span class="rating"><svg class="star" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 1.6 3.21 6.5 7.2 1.04-5.2 5.08 1.22 7.17L12 18l-6.43 3.39 1.22-7.17-5.2-5.08 7.2-1.04z" fill="currentColor" stroke="none"/></svg><span><span lang="zh">实用度</span><span lang="en">Utility</span></span>4.7<small> / 5</small></span></a></div>
 <h1><span lang="zh">WordRail 词轨</span><span lang="en">WordRail</span></h1>
-<p class="summary"><span lang="zh">背单词也能听见进步。坐着列车看风景、听轻音乐，每连对一词，手机震一下，提示音就高一阶、重一点。连对 5 个，送你一小段旋律。</span><span lang="en">Hear your progress as the scenery changes. Each correct answer adds a buzz and a higher, stronger note over soft music. Five in a row earn a short tune.</span></p>
-<div class="get"><a href="../../play/wordrail/?v=51500" target="_blank" rel="noopener"><span lang="zh">开始练习 ↗</span><span lang="en">Play now ↗</span></a><a href="https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-android.apk">Android ↓</a><a href="https://github.com/lihaoyang339/apps/tree/main/wordrail" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="summary"><span lang="zh">戴上耳机，坐上列车，沿途记住 960 个词。每连对一题，提示音就升高一阶、重一点。连对五题，背景音乐轻下来，送你一段奖励曲。</span><span lang="en">Learn 960 words on a train ride. Each correct answer adds a higher, stronger note. After five in a row, the backing track dips for a short tune.</span></p>
+<div class="get"><a href="https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-macos-universal.zip"><span lang="zh">Mac 通用版 ↓</span><span lang="en">Mac Universal ↓</span></a><a href="../../play/wordrail/?v=51500" target="_blank" rel="noopener"><span lang="zh">开始练习 ↗</span><span lang="en">Play now ↗</span></a><a href="https://github.com/lihaoyang339/apps/releases/download/apps-2026/wordrail-5.15.0-android.apk">Android ↓</a><a href="https://github.com/lihaoyang339/apps/tree/main/wordrail" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
 <section class="shots" aria-labelledby="screens" id="screenshots">
-<div class="line"><h2 id="screens"><span lang="zh">实机截图</span><span lang="en">Screenshots</span></h2><span id="counter">01 / 05</span></div>
-<a href="../../assets/screens/wordrail-1.jpg" class="stage" id="stage" aria-haspopup="dialog"><img id="focus-shot" src="../../assets/screens/wordrail-1.jpg" alt="列车停在初雪站。选出左侧单词的含义，沿途的风景会随练习进度改变。" fetchpriority="high"><span aria-hidden="true">⤢</span></a>
+<div class="line"><h2 id="screens"><span lang="zh">实机截图</span><span lang="en">Screenshots</span></h2><span id="counter">01 / 06</span></div>
+<a href="../../assets/screens/wordrail-mac-practice.jpg" class="stage" id="stage" aria-haspopup="dialog"><img id="focus-shot" src="../../assets/screens/wordrail-mac-practice.jpg" alt="在 Mac 上按 1–4 选答案，按 ← 或 → 切换单词。右上角的「看风景」可以暂时收起题卡。" fetchpriority="high"><span aria-hidden="true">⤢</span></a>
 <div class="switch">
 <button id="prev" aria-label="上一张 / Previous">←</button>
-<div class="thumbs"><a class="thumb" href="../../assets/screens/wordrail-1.jpg" aria-label="1 / 5" aria-current="true"><img src="../../assets/screens/wordrail-1.jpg" alt="" width="78" height="49"></a><a class="thumb" href="../../assets/screens/wordrail-mobile.jpg" aria-label="2 / 5"><img src="../../assets/screens/wordrail-mobile.jpg" alt="" width="78" height="49" loading="lazy"></a><a class="thumb" href="../../assets/screens/wordrail-landscape.jpg" aria-label="3 / 5"><img src="../../assets/screens/wordrail-landscape.jpg" alt="" width="78" height="49" loading="lazy"></a><a class="thumb" href="../../assets/screens/wordrail-2.jpg" aria-label="4 / 5"><img src="../../assets/screens/wordrail-2.jpg" alt="" width="78" height="49" loading="lazy"></a><a class="thumb" href="../../assets/screens/wordrail-3.jpg" aria-label="5 / 5"><img src="../../assets/screens/wordrail-3.jpg" alt="" width="78" height="49" loading="lazy"></a></div><button id="next" aria-label="下一张 / Next">→</button>
+<div class="thumbs"><a class="thumb" href="../../assets/screens/wordrail-mac-practice.jpg" aria-label="1 / 6" aria-current="true"><img src="../../assets/screens/wordrail-mac-practice.jpg" alt="" width="78" height="49"></a><a class="thumb" href="../../assets/screens/wordrail-mac-win.jpg" aria-label="2 / 6"><img src="../../assets/screens/wordrail-mac-win.jpg" alt="" width="78" height="49"></a><a class="thumb" href="../../assets/screens/wordrail-mac-route.jpg" aria-label="3 / 6"><img src="../../assets/screens/wordrail-mac-route.jpg" alt="" width="78" height="49"></a><a class="thumb" href="../../assets/screens/wordrail-mobile.jpg" aria-label="4 / 6"><img src="../../assets/screens/wordrail-mobile.jpg" alt="" width="78" height="49"></a><a class="thumb" href="../../assets/screens/wordrail-landscape.jpg" aria-label="5 / 6"><img src="../../assets/screens/wordrail-landscape.jpg" alt="" width="78" height="49"></a><a class="thumb" href="../../assets/screens/wordrail-3.jpg" aria-label="6 / 6"><img src="../../assets/screens/wordrail-3.jpg" alt="" width="78" height="49"></a></div><button id="next" aria-label="下一张 / Next">→</button>
 </div>
-<div id="captions" aria-live="polite"><p><span lang="zh">列车停在初雪站。选出左侧单词的含义，沿途的风景会随练习进度改变。</span><span lang="en">At the first snowy stop, choose the meaning of the word on the left. The view changes as you progress.</span></p>
+<div id="captions" aria-live="polite"><p><span lang="zh">在 Mac 上按 1–4 选答案，按 ← 或 → 切换单词。右上角的「看风景」可以暂时收起题卡。</span><span lang="en">Press 1–4 to answer on Mac and use the arrow keys to move between words. Hide the card with ⌘0 to enjoy the view.</span></p>
+<p hidden><span lang="zh">每答对一个词，提示音升高、加重。第五盏灯亮起时，背景音乐会轻下来，让你听清奖励曲。</span><span lang="en">Each correct answer brings a higher, stronger note. On the fifth hit the music dips so you can hear the reward tune.</span></p>
+<p hidden><span lang="zh">按 ⌘J 选站。六条线路各有九座车站，缩略图下方显示已掌握的词数。</span><span lang="en">Press ⌘J to choose a station. Each of the six routes has nine stops. The numbers show how many words you know at each stop.</span></p>
 <p hidden><span lang="zh">竖屏时，答案就在拇指旁边。点站名查看六条线路和每站的学习进度。</span><span lang="en">In portrait, the answers sit within thumb reach. Tap the station name to see six routes and your progress at each stop.</span></p>
 <p hidden><span lang="zh">横屏后，左边选站、看风景，右边轻点词卡看释义。转动手机会保留当前单词。</span><span lang="en">Turn your phone sideways to keep the scenery on the left and tap the card on the right to reveal the meaning. Your place stays the same.</span></p>
-<p hidden><span lang="zh">第五题答对时，五盏灯一起亮起。每次连对都会升调，点亮第五盏时还会听见一小段旋律。</span><span lang="en">The fifth correct answer lights the last lamp. The pitch rises on each hit and a short tune plays when all five are lit.</span></p>
 <p hidden><span lang="zh">在声音面板中调节音乐和环境声。点「试听五连」，就能听到连对时的升调和奖励旋律。</span><span lang="en">Balance the music and ambient sound. The streak preview plays the rising cues and the five-answer reward.</span></p></div>
 </section>
 <section class="requirements">
 <h2><span lang="zh">使用条件</span><span lang="en">Requirements</span></h2>
-<p class="device"><span lang="zh">Android 8+ 或现代浏览器 · 震动需设备与系统支持</span><span lang="en">Android 8+ or a modern browser · haptics on supported devices</span></p>
+<p class="device"><span lang="zh">macOS 13+（Apple 芯片和 Intel 通用）· Android 8+ · 现代浏览器</span><span lang="en">macOS 13+ (Apple silicon and Intel) · Android 8+ · Modern browsers</span></p>
+<p class="tip"><span lang="zh">Mac 版解压后打开 WordRail。无需联网，词库、车站风景和音乐都在应用里。按 1–4 答题，空格翻卡，⌘J 选站，⌘0 看风景。进度保存在本机，与网页版分开。触感反馈需要支持力度触控的触控板。安装包为本地签名，未经 Apple 公证。</span><span lang="en">Unzip and open WordRail on Mac. Words, scenery and music work offline. Use 1–4 to answer, Space to flip, ⌘J to pick a station and ⌘0 for the view. Progress stays on this Mac, separate from the browser. Haptics require a Force Touch trackpad. The Mac app is locally signed and has not been notarized by Apple.</span></p>
 <p class="tip"><span lang="zh">在 iPhone 或安卓手机上点「开始练习」即可打开网页版。轻点词卡看释义，左滑跳过，右滑回到上一个词。点站名可以换线路。</span><span lang="en">Tap Play now on iPhone or Android. Tap a flashcard to reveal the meaning, swipe left to skip or right to go back. Tap the station name to change routes.</span></p>
 <p class="tip"><span lang="zh">点击右上角的播放键，或直接回答第一题。想先听听五连的感觉？打开播放键旁的声音设置，点 <strong>「试听五连」</strong>。试听不计入成绩。</span><span lang="en">Press play or answer a question to start. Open the mixer beside the play button and choose <strong>试听五连</strong> to hear the sequence without changing your score.</span></p>
 </section>
