@@ -70,7 +70,7 @@ if('IntersectionObserver' in window) {
       arrive(el,Math.min(order++,4)*52)
     }
   },{rootMargin:'0px 0px -4% 0px'})
-  document.querySelectorAll('.grid article,.entry,.about>div,.guide-rail a').forEach(el=>enter.observe(el))
+  document.querySelectorAll('.grid article,.about>div,.guide-rail a').forEach(el=>enter.observe(el))
 }
 
 function filterApps(){

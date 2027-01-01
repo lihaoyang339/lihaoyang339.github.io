@@ -35,13 +35,11 @@
   nav a:after{content:"";position:absolute;right:0;left:0;bottom:4px;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .28s}
   nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1)}
   .filters [aria-pressed=true]:after{animation:underline .32s ease-out both}
-  .guide-rail i,.featured i,.featured svg,.explore svg,.entry .take,.entry h3{transition:transform .35s cubic-bezier(.2,.71,.25,1),color .3s,background .3s}
+  .guide-rail i,.featured i,.featured svg,.explore svg{transition:transform .35s cubic-bezier(.2,.71,.25,1),color .3s,background .3s}
   .guide-rail a:is(:hover,:focus-visible) i{transform:translateY(-3px) rotate(-6deg);background:color-mix(in srgb,var(--tone) 23%,transparent)}
   .featured:hover i{transform:rotate(9deg) scale(1.08)}
   .featured:hover svg{transform:translateX(3px)}
   .explore:hover svg{transform:translateY(4px)}
-  .entry:hover .take{transform:translateY(-4px)}
-  .entry:hover h3{color:#ffe1b2;transform:translateX(4px)}
 }
 @keyframes drift{from{transform:scale(1.003)}to{transform:scale(1.065) translate(-.55%,.25%)}}
 @keyframes step-in{from{opacity:0;transform:translateY(16px)}}
