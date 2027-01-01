@@ -29,9 +29,6 @@ nav a:hover,.actions a:hover,#lang:hover,.repo:hover,.explore:hover,.textlink:ho
 .sky{z-index:-1;background:#0e1428}
 .sky img{object-fit:cover;object-position:50% 50%}
 .sky:after{content:"";background:linear-gradient(0deg,var(--bg) 0%,#10111563 17%,transparent 45%,#0a0c1428 78%,#08090eb5),linear-gradient(90deg,#090b15ca,#0e0f1a40 46%,transparent 70%)}
-.sky i{position:absolute;top:3%;right:19%;width:85px;height:1px;opacity:0;background:linear-gradient(90deg,#ffffef,transparent);transform:rotate(-34deg);animation:streak 13s 2s linear infinite}
-.sky i+i{top:15%;right:47%;width:58px;animation-delay:8s}
-@keyframes streak{0%{opacity:0}2%{opacity:.8}8%,100%{opacity:0;transform:translate(-200px,125px) rotate(-34deg)}}
 .hero{height:clamp(325px,26vw,438px);position:relative;display:flex;align-items:center;padding-bottom:14px}
 .eyebrow,.kicker,.reel a,footer{font-family:var(--mono)}
 .eyebrow{gap:8px;font-size:11px;letter-spacing:.13em;color:#edecf5}

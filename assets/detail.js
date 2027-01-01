@@ -39,7 +39,11 @@ function fitWideImage() {
 }
 $('shot-image').addEventListener('load', fitWideImage)
 
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+let sequence=0
 function show(index) {
+ const transition=++sequence
+ const direction=Math.sign(index-position)
  magnify(false)
  position = (index + thumbs.length) % thumbs.length
  thumbs.forEach((thumb,i) => {
@@ -63,6 +67,15 @@ function show(index) {
  $('shot-zh').textContent = zh
  $('shot-en').textContent = en
  gallery.scrollTop = 0
+ if (!direction || still.matches) return
+ const displayed=gallery.open ? $('shot-image') : $('focus-shot')
+ displayed.decode().then(()=>{
+  if(transition!==sequence || still.matches)return
+  displayed.animate?.([
+   {transform:'translateX('+(direction*15)+'px)',opacity:.46},
+   {transform:'none',opacity:1}
+  ],{duration:320,easing:'cubic-bezier(.18,.72,.25,1)'})
+ }).catch(()=>{})
 }
 
 function language() {
